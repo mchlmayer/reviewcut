@@ -50,13 +50,32 @@ export default function ReviewPage() {
     );
   }
 
+  async function handleDeleteComment(commentId) {
+    if (!isEditor) return;
+    await supabase.from('comments').delete().eq('id', commentId);
+    setComments((prev) => prev.filter((c) => c.id !== commentId));
+  }
+
   async function handleApproveProject() {
     await supabase.from('projects').update({ status: 'aprovado' }).eq('id', project.id);
     setProject((prev) => ({ ...prev, status: 'aprovado' }));
   }
 
-  if (loading) return <div className="p-8 text-zinc-400">Carregando revisão...</div>;
-  if (!project) return <div className="p-8 text-red-400">Link de revisão não encontrado.</div>;
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#0B0D14] flex items-center justify-center text-sm text-slate-400">
+        Carregando revisão...
+      </div>
+    );
+  }
+
+  if (!project) {
+    return (
+      <div className="min-h-screen bg-[#0B0D14] flex items-center justify-center text-sm text-red-400">
+        Link de revisão não encontrado ou expirado.
+      </div>
+    );
+  }
 
   return (
     <HybridReviewPlayer
@@ -65,6 +84,7 @@ export default function ReviewPage() {
       isEditor={isEditor}
       onAddComment={handleAddComment}
       onToggleResolve={handleToggleResolve}
+      onDeleteComment={handleDeleteComment}
       onApproveProject={handleApproveProject}
     />
   );
