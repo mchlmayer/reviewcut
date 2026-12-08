@@ -65,9 +65,8 @@ export default function HybridReviewPlayer({
   const [author, setAuthor] = useState(() => localStorage.getItem('review_author') || '');
   const [draft, setDraft] = useState('');
   const [lockedTime, setLockedTime] = useState(null);
-  const [filterTab, setFilterTab] = useState('all'); // all | pending | resolved
+  const [filterTab, setFilterTab] = useState('all');
 
-  // Estados de rabisco na tela
   const [isDrawingMode, setIsDrawingMode] = useState(false);
   const [strokes, setStrokes] = useState([]);
   const [activeDrawing, setActiveDrawing] = useState(null);
@@ -78,6 +77,8 @@ export default function HybridReviewPlayer({
 
     const init = () => {
       ytRef.current = new window.YT.Player('yt-player-box', {
+        width: '100%',
+        height: '100%',
         videoId,
         playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
         events: {
@@ -111,7 +112,6 @@ export default function HybridReviewPlayer({
     return () => clearInterval(id);
   }, [provider, duration]);
 
-  // Renderiza rabiscos no canvas (tanto enquanto desenha quanto ao clicar num comentário)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -257,7 +257,7 @@ export default function HybridReviewPlayer({
 
   return (
     <div className="min-h-screen bg-[#0B0D14] text-slate-100 flex flex-col">
-      {/* Cabeçalho estilo Frame.io */}
+      {/* Cabeçalho */}
       <header className="px-5 py-3 border-b border-slate-800/80 bg-[#121520] flex flex-wrap justify-between items-center gap-3">
         <div className="flex items-center gap-3">
           {isEditor && (
@@ -310,18 +310,22 @@ export default function HybridReviewPlayer({
 
       {/* Área principal */}
       <div className="flex-1 grid lg:grid-cols-12">
-        {/* Coluna Player + Timeline + Comentário */}
         <main className="lg:col-span-8 xl:col-span-9 p-5 flex flex-col justify-between gap-4">
-          {/* Palco do Vídeo */}
-          <div className="flex-1 flex items-center justify-center bg-black rounded-2xl border border-slate-800/80 overflow-hidden relative min-h-[340px]">
+          {/* Palco do Vídeo sem bordas excedentes */}
+          <div className="flex-1 flex items-center justify-center">
             <div
-              className={`relative ${
+              className={`relative bg-black rounded-2xl border border-slate-800/80 overflow-hidden shadow-2xl ${
                 project.aspect_ratio === '9:16'
-                  ? 'h-[62vh] aspect-[9/16]'
-                  : 'w-full max-w-4xl aspect-video'
+                  ? 'h-[64vh] aspect-[9/16]'
+                  : 'w-full max-w-[1160px] aspect-video'
               }`}
             >
-              {provider === 'youtube' && <div id="yt-player-box" className="w-full h-full" />}
+              {provider === 'youtube' && (
+                <div
+                  id="yt-player-box"
+                  className="w-full h-full [&_iframe]:w-full [&_iframe]:h-full"
+                />
+              )}
               {provider === 'drive' && (
                 <video
                   ref={driveRef}
@@ -519,7 +523,6 @@ export default function HybridReviewPlayer({
               </span>
             </div>
 
-            {/* Abas Todos / Pendentes / Resolvidos */}
             <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0B0D14] border border-slate-800/80 text-xs">
               {[
                 { key: 'all', label: 'Todos' },
@@ -616,7 +619,6 @@ export default function HybridReviewPlayer({
             </div>
           </div>
 
-          {/* Rodapé de exportação para o editor */}
           {isEditor && (
             <div className="p-4 border-t border-slate-800/80 bg-[#0F121C] space-y-2">
               <div className="flex justify-between text-[11px] text-slate-400">
