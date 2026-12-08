@@ -185,7 +185,6 @@ export default function HybridReviewPlayer({
           </div>
 
           <div className="mt-4 space-y-3">
-            {/* Barra de pinos */}
             <div
               className="relative h-4 bg-zinc-900 rounded cursor-pointer"
               onClick={(e) => {
@@ -211,7 +210,6 @@ export default function HybridReviewPlayer({
                 ))}
             </div>
 
-            {/* Controles frame a frame */}
             <div className="flex items-center gap-3">
               <button onClick={togglePlay} className="px-3 py-1 rounded bg-zinc-800 text-sm">
                 {isPlaying ? 'Pausar' : 'Play'}
@@ -225,7 +223,6 @@ export default function HybridReviewPlayer({
               <span className="font-mono text-amber-400">{formatTimecodeMs(currentTime)}</span>
             </div>
 
-            {/* Caixa de comentário */}
             <form onSubmit={handleSubmit} className="bg-zinc-900 p-3 rounded-xl border border-zinc-800 space-y-2">
               <div className="flex gap-2">
                 <input
@@ -250,7 +247,6 @@ export default function HybridReviewPlayer({
           </div>
         </main>
 
-        {/* Lista de comentários */}
         <aside className="border-l border-zinc-800 p-4 overflow-y-auto space-y-3">
           <h2 className="font-semibold text-sm text-zinc-300">
             Alterações ({comments.length})
